@@ -1,0 +1,19 @@
+# This repo is a PUBLIC static site. Everything committed here is world-readable
+# and stays in the history even after deletion, so keep it to the four documents
+# and nothing else.
+#
+# ⚠️ Initialise git INSIDE this folder, never in the parent workspace. Running
+# `git init` one level up sweeps in database/, proxy-server/, my-app/ and the
+# working notes — which is exactly what happened the first time.
+
+.DS_Store
+*.log
+node_modules/
+
+# Nothing here should ever need one, and a public repo is the worst place to
+# find out otherwise.
+.env
+.env.*
+*.pem
+*.p12
+*.key

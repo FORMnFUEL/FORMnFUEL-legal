@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  /delete-account  →  the Account Deletion section of the combined legal document.
+
+  This URL matters more than the other two. It is what the app prints to a user
+  who is locked out ("Or request deletion at formnfuel.app/delete-account", see
+  settings.tsx), and Google Play's account-deletion policy requires a route that
+  works for someone who cannot sign in. It is also the address people will TYPE
+  rather than tap, so it must resolve on its own.
+
+  A stub rather than a second copy — see ../terms/index.html for why, and for
+  what each of the three redirect mechanisms below covers.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete Your Account — FORMnFUEL</title>
+<link rel="canonical" href="../privacy/#sec-4">
+<meta http-equiv="refresh" content="0; url=../privacy/#sec-4">
+<style>
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #08060C; color: #A39BAE; text-align: center; padding: 2rem;
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: #D76DFF; }
+</style>
+</head>
+<body>
+  <p>Taking you to FORMnFUEL account deletion…<br>
+     <a href="../privacy/#sec-4">Continue</a></p>
+  <script>location.replace('../privacy/#sec-4');</script>
+</body>
+</html>
