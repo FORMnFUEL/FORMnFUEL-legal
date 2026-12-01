@@ -7,20 +7,23 @@
 <meta name="description" content="The unified Privacy Policy, Terms of Use, Health Disclaimer, and Data Governance framework for FORMnFUEL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* The app's Ember palette, light theme (my-app/src/theme/ember.ts LIGHT). */
+  :root { color-scheme:light; --ground:#E8EAEC; --surface:#F4F5F6; --bar:rgba(232,234,236,.86); --card:rgba(255,255,255,.62); --card-2:rgba(255,255,255,.85); --line:rgba(21,23,28,.1); --line-soft:rgba(21,23,28,.07); --text:#131517; --text-2:rgba(21,23,28,.86); --text-muted:rgba(21,23,28,.72); --text-dim:rgba(21,23,28,.55); --text-ghost:rgba(21,23,28,.42); --accent:#C8602E; --accent-hi:#E3996F; --accent-text:#A84B1F; --accent-hover:#C8602E; --accent-press:#A84B1F; --accent-fill:rgba(200,96,46,.12); --accent-soft:rgba(200,96,46,.07); --accent-line:rgba(200,96,46,.32); --accent-glow:rgba(200,96,46,.45); --on-accent:#FFFFFF; --selection:rgba(200,96,46,.25); --ok:#5E8C88; --ok-glow:rgba(94,140,136,.6); --ok-fill:rgba(94,140,136,.1); --ok-line:rgba(94,140,136,.35); --ok-text:#3F6663; --ok-body:rgba(31,58,56,.86); --ok-strong:#1F3A38; --warn:#B7880E; --warn-glow:rgba(183,136,14,.55); --warn-fill:rgba(183,136,14,.08); --warn-line:rgba(147,110,6,.3); --warn-text:#7A5A07; --warn-body:rgba(70,55,20,.86); --warn-strong:#4A3606; --shadow:rgba(24,32,44,.25); --scroll-thumb:rgba(21,23,28,.18); --scroll-thumb-hover:rgba(21,23,28,.3); --measure:1000px; }
+
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { margin:0; background:#09070E; -webkit-font-smoothing:antialiased; }
-  a { color:#C084FC; text-decoration:none; }
-  a:hover { color:#DDB4FE; }
-  ::selection { background:rgba(192,132,252,.3); color:#fff; }
+  body { margin:0; background:var(--ground); -webkit-font-smoothing:antialiased; }
+  a { color:var(--accent-text); text-decoration:none; }
+  a:hover { color:var(--accent-hover); }
+  ::selection { background:var(--selection); color:var(--text); }
   ::-webkit-scrollbar { width:11px; }
-  ::-webkit-scrollbar-track { background:#09070E; }
-  ::-webkit-scrollbar-thumb { background:#241C31; border-radius:8px; border:3px solid #09070E; }
-  ::-webkit-scrollbar-thumb:hover { background:#3A2D4E; }
-  .ff-cta:hover { background:#D3A2FD; color:#1E0B33; }
-  footer a:hover { color:#D8B4FE; }
+  ::-webkit-scrollbar-track { background:var(--ground); }
+  ::-webkit-scrollbar-thumb { background:var(--scroll-thumb); border-radius:8px; border:3px solid var(--ground); }
+  ::-webkit-scrollbar-thumb:hover { background:var(--scroll-thumb-hover); }
+  .ff-cta:hover { background:var(--accent-press); color:var(--on-accent); }
+  footer a:hover { color:var(--accent-hover); }
 
   .ff-mobonly { display:none; }
   @media (max-width: 900px) {
@@ -29,9 +32,9 @@
     .ff-mobonly { display:flex; }
     .ff-deskonly { display:none; }
 
-    .ff-aside { position:fixed !important; inset:0 !important; z-index:80; width:100% !important; height:100% !important; flex:0 0 auto !important; overflow-y:auto; background:#0B0812 !important; padding:26px 0 48px !important;
+    .ff-aside { position:fixed !important; inset:0 !important; z-index:80; width:100% !important; height:100% !important; flex:0 0 auto !important; overflow-y:auto; background:var(--surface) !important; padding:26px 0 48px !important;
       transform:translateX(-100%); transition:transform .3s cubic-bezier(.3,.8,.3,1); }
-    body[data-nav-open] .ff-aside { transform:none; box-shadow:0 0 80px rgba(0,0,0,.7); }
+    body[data-nav-open] .ff-aside { transform:none; box-shadow:0 0 80px var(--shadow); }
     body[data-nav-open] { overflow:hidden; }
     .ff-nav { overflow:visible !important; padding:0 14px 28px !important; gap:4px !important; }
     .ff-nav a[data-nav] { padding:14px 14px !important; }
@@ -40,7 +43,7 @@
     .ff-aside [data-subwrap] { max-height:none !important; opacity:1 !important; }
 
     .ff-bar { padding:0 16px !important; }
-    .ff-bar > div:last-child { display:none !important; }
+    .ff-bar .ff-ver { display:none !important; }
     .ff-page { padding:30px 20px 88px !important; }
     .ff-page h1 { font-size:34px !important; letter-spacing:-1px !important; }
     .ff-page h2 { font-size:25px !important; letter-spacing:-.6px !important; }
@@ -55,10 +58,10 @@
     .ff-tablewrap { border:none !important; background:none !important; overflow:visible !important; margin-bottom:40px !important; }
     .ff-tablewrap colgroup, .ff-tablewrap thead { display:none !important; }
     .ff-tablewrap table, .ff-tablewrap tbody, .ff-tablewrap tr, .ff-tablewrap td { display:block !important; width:auto !important; }
-    .ff-tablewrap tr { border:1px solid rgba(255,255,255,.075); border-radius:14px; background:rgba(255,255,255,.02); padding:6px 0 14px; margin-bottom:12px; }
+    .ff-tablewrap tr { border:1px solid var(--line); border-radius:14px; background:var(--card); padding:6px 0 14px; margin-bottom:12px; }
     .ff-tablewrap td { border-bottom:none !important; padding:8px 18px !important; font-size:15px !important; }
     .ff-tablewrap td:first-child { padding-top:16px !important; font-size:17px !important; }
-    .ff-tablewrap td[data-label]::before { content:attr(data-label); display:block; font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:#7E7391; margin:6px 0 5px; }
+    .ff-tablewrap td[data-label]::before { content:attr(data-label); display:block; font-family:'Geist Mono',ui-monospace,monospace; font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--text-dim); margin:6px 0 5px; }
   }
   @media (max-width: 560px) {
     .ff-page h1 br { display:none; }
@@ -67,88 +70,91 @@
 </head>
 <body>
 
-<div class="ff-root" style="--accent:#C084FC; --accent-soft:rgba(192,132,252,.13); --measure:1000px; display:flex; align-items:flex-start; min-height:100vh; background:#09070E; font-family:'Inter',system-ui,sans-serif; color:#ACA3BC;">
+<div class="ff-root" style="display:flex; align-items:flex-start; min-height:100vh; background:var(--ground); font-family:'Geist',system-ui,sans-serif; color:var(--text-muted);">
 
   <aside class="ff-aside" style="flex:0 0 300px; width:300px; position:sticky; top:0; height:100vh; display:flex; flex-direction:column; background:transparent; padding:30px 0 22px;">
 
-    <button id="ff-close" class="ff-mobonly" aria-label="Close contents" style="position:absolute; top:20px; right:16px; width:40px; height:40px; border:none; border-radius:10px; background:rgba(255,255,255,.05); color:#CFC7DC; font-size:20px; line-height:1; cursor:pointer; align-items:center; justify-content:center;">×</button>
+    <button id="ff-close" class="ff-mobonly" aria-label="Close contents" style="position:absolute; top:20px; right:16px; width:40px; height:40px; border:none; border-radius:10px; background:var(--card-2); color:var(--text-2); font-size:20px; line-height:1; cursor:pointer; align-items:center; justify-content:center;">×</button>
     <a href="#top" style="display:flex; align-items:center; gap:12px; padding:0 26px 26px;">
-      <span style="width:38px; height:38px; border-radius:11px; background:linear-gradient(150deg,#D8A6FF 0%,#A855F7 100%); display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans'; font-weight:800; font-size:19px; color:#1A0B2A; box-shadow:0 6px 18px -6px rgba(168,85,247,.7);">F</span>
-      <span style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:17.5px; letter-spacing:-.3px; color:#F1ECF8;">FORMnFUEL</span>
+      <span style="width:38px; height:38px; border-radius:11px; background:linear-gradient(150deg,var(--accent-hi) 0%,var(--accent) 100%); display:flex; align-items:center; justify-content:center; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; color:var(--on-accent); box-shadow:0 6px 18px -6px var(--accent-glow);">F</span>
+      <span style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:17.5px; letter-spacing:-.3px; color:var(--text);">FORMnFUEL</span>
     </a>
 
-    <div style="padding:22px 26px 12px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#6A6079;">Contents</div>
+    <div style="padding:22px 26px 12px; font-family:'Geist Mono',ui-monospace,monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--text-ghost);">Contents</div>
 
     <nav class="ff-nav" style="flex:1; overflow-y:auto; padding:0 14px 18px; display:flex; flex-direction:column; gap:2px;">
 
       <div>
-        <a href="#sec-1" data-nav="sec-1" style="display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:#8E8599; transition:background .18s ease,color .18s ease;">
-          <span data-navnum="sec-1" style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5E5570; transition:color .18s ease;">01</span>
-          <span style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:13.5px; letter-spacing:-.1px;">Privacy Policy</span>
+        <a href="#sec-1" data-nav="sec-1" style="display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:var(--text-dim); transition:background .18s ease,color .18s ease;">
+          <span data-navnum="sec-1" style="font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; color:var(--text-ghost); transition:color .18s ease;">01</span>
+          <span style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:13.5px; letter-spacing:-.1px;">Privacy Policy</span>
         </a>
         <div data-subwrap="sec-1" style="max-height:0; opacity:0; overflow:hidden; transition:max-height .34s ease, opacity .24s ease;">
-          <div style="display:flex; flex-direction:column; gap:1px; margin:2px 0 6px 23px; padding-left:13px; border-left:1px solid rgba(255,255,255,.08);">
-            <a href="#s1-data" data-subnav="s1-data" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Data We Collect</a>
-            <a href="#s1-auth" data-subnav="s1-auth" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Authentication &amp; Passwords</a>
-            <a href="#s1-third" data-subnav="s1-third" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Third-Party Processors</a>
-            <a href="#s1-kids" data-subnav="s1-kids" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Children's Privacy</a>
+          <div style="display:flex; flex-direction:column; gap:1px; margin:2px 0 6px 23px; padding-left:13px; border-left:1px solid var(--line);">
+            <a href="#s1-data" data-subnav="s1-data" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Data We Collect</a>
+            <a href="#s1-auth" data-subnav="s1-auth" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Authentication &amp; Passwords</a>
+            <a href="#s1-third" data-subnav="s1-third" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Third-Party Processors</a>
+            <a href="#s1-transfers" data-subnav="s1-transfers" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">International Transfers</a>
+            <a href="#s1-kids" data-subnav="s1-kids" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Children's Privacy</a>
           </div>
         </div>
       </div>
 
       <div>
-        <a href="#sec-2" data-nav="sec-2" style="display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:#8E8599; transition:background .18s ease,color .18s ease;">
-          <span data-navnum="sec-2" style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5E5570; transition:color .18s ease;">02</span>
-          <span style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:13.5px; letter-spacing:-.1px;">Terms of Use</span>
+        <a href="#sec-2" data-nav="sec-2" style="display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:var(--text-dim); transition:background .18s ease,color .18s ease;">
+          <span data-navnum="sec-2" style="font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; color:var(--text-ghost); transition:color .18s ease;">02</span>
+          <span style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:13.5px; letter-spacing:-.1px;">Terms of Use</span>
         </a>
         <div data-subwrap="sec-2" style="max-height:0; opacity:0; overflow:hidden; transition:max-height .34s ease, opacity .24s ease;">
-          <div style="display:flex; flex-direction:column; gap:1px; margin:2px 0 6px 23px; padding-left:13px; border-left:1px solid rgba(255,255,255,.08);">
-            <a href="#s2-age" data-subnav="s2-age" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Acceptance &amp; Age (16+)</a>
-            <a href="#s2-ip" data-subnav="s2-ip" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Unauthorized Activities &amp; IP</a>
-            <a href="#s2-law" data-subnav="s2-law" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Governing Law</a>
-            <a href="#s2-liability" data-subnav="s2-liability" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Limitation of Liability</a>
+          <div style="display:flex; flex-direction:column; gap:1px; margin:2px 0 6px 23px; padding-left:13px; border-left:1px solid var(--line);">
+            <a href="#s2-age" data-subnav="s2-age" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Acceptance &amp; Age (16+)</a>
+            <a href="#s2-ip" data-subnav="s2-ip" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Unauthorized Activities &amp; IP</a>
+            <a href="#s2-law" data-subnav="s2-law" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Governing Law</a>
+            <a href="#s2-liability" data-subnav="s2-liability" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Limitation of Liability</a>
+            <a href="#s2-warranty" data-subnav="s2-warranty" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Warranty Disclaimer</a>
+            <a href="#s2-termination" data-subnav="s2-termination" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Suspension &amp; Termination</a>
           </div>
         </div>
       </div>
 
       <div>
-        <a href="#sec-3" data-nav="sec-3" style="display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:#8E8599; transition:background .18s ease,color .18s ease;">
-          <span data-navnum="sec-3" style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5E5570; transition:color .18s ease;">03</span>
-          <span style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:13.5px; letter-spacing:-.1px;">Health Disclaimer</span>
+        <a href="#sec-3" data-nav="sec-3" style="display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:var(--text-dim); transition:background .18s ease,color .18s ease;">
+          <span data-navnum="sec-3" style="font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; color:var(--text-ghost); transition:color .18s ease;">03</span>
+          <span style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:13.5px; letter-spacing:-.1px;">Health Disclaimer</span>
         </a>
         <div data-subwrap="sec-3" style="max-height:0; opacity:0; overflow:hidden; transition:max-height .34s ease, opacity .24s ease;">
-          <div style="display:flex; flex-direction:column; gap:1px; margin:2px 0 6px 23px; padding-left:13px; border-left:1px solid rgba(255,255,255,.08);">
-            <a href="#s3-notmedical" data-subnav="s3-notmedical" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Not Medical Advice</a>
-            <a href="#s3-ai" data-subnav="s3-ai" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">AI-Generated Guidance</a>
-            <a href="#s3-risk" data-subnav="s3-risk" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Assumption of Risk</a>
+          <div style="display:flex; flex-direction:column; gap:1px; margin:2px 0 6px 23px; padding-left:13px; border-left:1px solid var(--line);">
+            <a href="#s3-notmedical" data-subnav="s3-notmedical" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Not Medical Advice</a>
+            <a href="#s3-ai" data-subnav="s3-ai" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">AI-Generated Guidance</a>
+            <a href="#s3-risk" data-subnav="s3-risk" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Assumption of Risk</a>
           </div>
         </div>
       </div>
 
       <div>
-        <a href="#sec-4" data-nav="sec-4" style="display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:#8E8599; transition:background .18s ease,color .18s ease;">
-          <span data-navnum="sec-4" style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5E5570; transition:color .18s ease;">04</span>
-          <span style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:13.5px; letter-spacing:-.1px;">Account Deletion</span>
+        <a href="#sec-4" data-nav="sec-4" style="display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:var(--text-dim); transition:background .18s ease,color .18s ease;">
+          <span data-navnum="sec-4" style="font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; color:var(--text-ghost); transition:color .18s ease;">04</span>
+          <span style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:13.5px; letter-spacing:-.1px;">Account Deletion</span>
         </a>
         <div data-subwrap="sec-4" style="max-height:0; opacity:0; overflow:hidden; transition:max-height .34s ease, opacity .24s ease;">
-          <div style="display:flex; flex-direction:column; gap:1px; margin:2px 0 6px 23px; padding-left:13px; border-left:1px solid rgba(255,255,255,.08);">
-            <a href="#s4-how" data-subnav="s4-how" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Deleting In-App</a>
-            <a href="#s4-what" data-subnav="s4-what" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">What Gets Erased</a>
-            <a href="#s4-retention" data-subnav="s4-retention" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Retention &amp; Backups</a>
+          <div style="display:flex; flex-direction:column; gap:1px; margin:2px 0 6px 23px; padding-left:13px; border-left:1px solid var(--line);">
+            <a href="#s4-how" data-subnav="s4-how" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Deleting In-App</a>
+            <a href="#s4-what" data-subnav="s4-what" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">What Gets Erased</a>
+            <a href="#s4-retention" data-subnav="s4-retention" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Retention &amp; Backups</a>
           </div>
         </div>
       </div>
 
       <div>
-        <a href="#sec-5" data-nav="sec-5" style="display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:#8E8599; transition:background .18s ease,color .18s ease;">
-          <span data-navnum="sec-5" style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5E5570; transition:color .18s ease;">05</span>
-          <span style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:13.5px; letter-spacing:-.1px;">Rights &amp; Governance</span>
+        <a href="#sec-5" data-nav="sec-5" style="display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:var(--text-dim); transition:background .18s ease,color .18s ease;">
+          <span data-navnum="sec-5" style="font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; color:var(--text-ghost); transition:color .18s ease;">05</span>
+          <span style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:13.5px; letter-spacing:-.1px;">Rights &amp; Governance</span>
         </a>
         <div data-subwrap="sec-5" style="max-height:0; opacity:0; overflow:hidden; transition:max-height .34s ease, opacity .24s ease;">
-          <div style="display:flex; flex-direction:column; gap:1px; margin:2px 0 6px 23px; padding-left:13px; border-left:1px solid rgba(255,255,255,.08);">
-            <a href="#s5-rights" data-subnav="s5-rights" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Your Rights</a>
-            <a href="#s5-request" data-subnav="s5-request" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Making a Request</a>
-            <a href="#s5-changes" data-subnav="s5-changes" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:#7E7590; transition:color .16s ease,background .16s ease;">Changes to This Document</a>
+          <div style="display:flex; flex-direction:column; gap:1px; margin:2px 0 6px 23px; padding-left:13px; border-left:1px solid var(--line);">
+            <a href="#s5-rights" data-subnav="s5-rights" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Your Rights</a>
+            <a href="#s5-request" data-subnav="s5-request" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Making a Request</a>
+            <a href="#s5-changes" data-subnav="s5-changes" style="padding:6px 10px; border-radius:7px; font-size:12.5px; color:var(--text-dim); transition:color .16s ease,background .16s ease;">Changes to This Document</a>
           </div>
         </div>
       </div>
@@ -156,71 +162,73 @@
     </nav>
 
     <div style="padding:16px 26px 0; display:flex; flex-direction:column; gap:7px;">
-      <div style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.06em; color:#5F566E;">EFFECTIVE 2026-08-10</div>
-      <div style="font-size:12px; color:#6E6580; line-height:1.5;">Canada (PIPEDA) &amp; Global (GDPR)</div>
+      <div style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.06em; color:var(--text-ghost);">EFFECTIVE 2026-11-30</div>
+      <div style="font-size:12px; color:var(--text-ghost); line-height:1.5;">Canada (PIPEDA) &amp; Global (GDPR)</div>
     </div>
 
   </aside>
 
   <main class="ff-main" style="flex:1; min-width:0;">
 
-    <div style="position:sticky; top:0; z-index:20; background:rgba(9,7,14,.82); backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,.06);">
+    <div style="position:sticky; top:0; z-index:20; background:var(--bar); backdrop-filter:blur(14px); border-bottom:1px solid var(--line-soft);">
       <div class="ff-bar" style="max-width:var(--measure); margin:0 auto; padding:0 72px; height:56px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
         <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-          <button id="ff-menu" class="ff-mobonly" aria-label="Open contents" style="width:38px; height:38px; margin-left:-8px; border:none; border-radius:10px; background:rgba(255,255,255,.05); align-items:center; justify-content:center; flex-direction:column; gap:4px; cursor:pointer; padding:0;">
-            <span style="display:block; width:15px; height:1.5px; border-radius:2px; background:#CFC7DC;"></span>
-            <span style="display:block; width:15px; height:1.5px; border-radius:2px; background:#CFC7DC;"></span>
-            <span style="display:block; width:11px; height:1.5px; border-radius:2px; background:#CFC7DC;"></span>
+          <button id="ff-menu" class="ff-mobonly" aria-label="Open contents" style="width:38px; height:38px; margin-left:-8px; border:none; border-radius:10px; background:var(--card-2); align-items:center; justify-content:center; flex-direction:column; gap:4px; cursor:pointer; padding:0;">
+            <span style="display:block; width:15px; height:1.5px; border-radius:2px; background:var(--text-2);"></span>
+            <span style="display:block; width:15px; height:1.5px; border-radius:2px; background:var(--text-2);"></span>
+            <span style="display:block; width:11px; height:1.5px; border-radius:2px; background:var(--text-2);"></span>
           </button>
-          <span class="ff-deskonly" style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:#645A75;">Reading</span>
-          <span id="ff-crumb" style="font-size:13px; font-weight:600; color:#CFC7DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Overview</span>
+          <span class="ff-deskonly" style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-ghost);">Reading</span>
+          <span id="ff-crumb" style="font-size:13px; font-weight:600; color:var(--text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Overview</span>
         </div>
-        <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#6E6580; white-space:nowrap;">
-          <span style="width:6px; height:6px; border-radius:50%; background:#34D399; box-shadow:0 0 10px rgba(52,211,153,.8);"></span>
-          Current version · Aug 10, 2026
+        <div style="display:flex; align-items:center; gap:16px; flex:0 0 auto;">
+          <div class="ff-ver" style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-ghost); white-space:nowrap;">
+            <span style="width:6px; height:6px; border-radius:50%; background:var(--ok); box-shadow:0 0 10px var(--ok-glow);"></span>
+            Current version · Nov 30, 2026
+          </div>
         </div>
       </div>
-      <div style="height:2px; background:rgba(255,255,255,.05);">
-        <div id="ff-prog" style="height:100%; width:0%; background:linear-gradient(90deg,var(--accent),#34D399);"></div>
+      <div style="height:2px; background:var(--card-2);">
+        <div id="ff-prog" style="height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent-hi));"></div>
       </div>
     </div>
 
     <div id="top" class="ff-page" style="max-width:var(--measure); margin:0 auto; padding:56px 72px 140px;">
 
-      <header style="padding-bottom:46px; border-bottom:1px solid rgba(255,255,255,.07);">
-        <div style="display:inline-flex; align-items:center; gap:9px; padding:6px 13px 6px 9px; border-radius:100px; background:var(--accent-soft); border:1px solid rgba(192,132,252,.24); margin-bottom:26px;">
+      <header style="padding-bottom:46px; border-bottom:1px solid var(--line);">
+        <div style="display:inline-flex; align-items:center; gap:9px; padding:6px 13px 6px 9px; border-radius:100px; background:var(--accent-soft); border:1px solid var(--accent-line); margin-bottom:26px;">
           <span style="width:5px; height:5px; border-radius:50%; background:var(--accent);"></span>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:#D6B4FB;">Legal &amp; Data Protection</span>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--accent-text);">Legal &amp; Data Protection</span>
         </div>
-        <h1 style="margin:0 0 20px; font-family:'Plus Jakarta Sans'; font-weight:800; font-size:54px; line-height:1.05; letter-spacing:-1.8px; color:#F5F1FA;">Privacy Policy &amp;<br>Terms of Service</h1>
-        <p style="margin:0 0 34px; max-width:660px; font-size:17px; line-height:1.68; color:#A79EB8; text-wrap:pretty;">The unified Privacy Policy, Terms of Use, Health Disclaimer, and Data Governance framework for FORMnFUEL — disclosing every data item collected, its legal basis, our security practices, and your rights.</p>
+        <h1 style="margin:0 0 20px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:54px; line-height:1.05; letter-spacing:-0.6px; color:var(--text);">Privacy Policy &amp; <br>Terms of Service</h1>
+        <p style="margin:0 0 34px; max-width:660px; font-size:17px; line-height:1.68; color:var(--text-muted); text-wrap:pretty;">The unified Privacy Policy, Terms of Use, Health Disclaimer, and Data Governance framework for FORMnFUEL — disclosing every data item collected, its legal basis, our security practices, and your rights.</p>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <div style="display:flex; align-items:center; gap:9px; padding:9px 15px; border-radius:10px; background:rgba(255,255,255,.028); border:1px solid rgba(255,255,255,.07);">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.1em; color:#645A75;">EFFECTIVE</span>
-            <span style="font-size:13.5px; font-weight:600; color:#DCD5E6;">August 10, 2026</span>
+          <div style="display:flex; align-items:center; gap:9px; padding:9px 15px; border-radius:10px; background:var(--card-2); border:1px solid var(--line);">
+            <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10px; letter-spacing:.1em; color:var(--text-ghost);">EFFECTIVE</span>
+            <span style="font-size:13.5px; font-weight:600; color:var(--text-2);">November 30, 2026</span>
           </div>
-          <div style="display:flex; align-items:center; gap:9px; padding:9px 15px; border-radius:10px; background:rgba(255,255,255,.028); border:1px solid rgba(255,255,255,.07);">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.1em; color:#645A75;">AUDIENCE</span>
-            <span style="font-size:13.5px; font-weight:600; color:#DCD5E6;">16+</span>
+          <div style="display:flex; align-items:center; gap:9px; padding:9px 15px; border-radius:10px; background:var(--card-2); border:1px solid var(--line);">
+            <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10px; letter-spacing:.1em; color:var(--text-ghost);">AUDIENCE</span>
+            <span style="font-size:13.5px; font-weight:600; color:var(--text-2);">16+</span>
           </div>
-          <div style="display:flex; align-items:center; gap:9px; padding:9px 15px; border-radius:10px; background:rgba(255,255,255,.028); border:1px solid rgba(255,255,255,.07);">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.1em; color:#645A75;">JURISDICTION</span>
-            <span style="font-size:13.5px; font-weight:600; color:#DCD5E6;">Canada (PIPEDA) &amp; Global (GDPR)</span>
+          <div style="display:flex; align-items:center; gap:9px; padding:9px 15px; border-radius:10px; background:var(--card-2); border:1px solid var(--line);">
+            <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10px; letter-spacing:.1em; color:var(--text-ghost);">JURISDICTION</span>
+            <span style="font-size:13.5px; font-weight:600; color:var(--text-2);">Canada (PIPEDA) &amp; Global (GDPR)</span>
           </div>
         </div>
       </header>
 
       <section data-sec="sec-1" id="sec-1" style="scroll-margin-top:76px; padding-top:64px;">
         <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:30px;">
-          <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent);">01</span>
-          <h2 style="margin:0; font-family:'Plus Jakarta Sans'; font-weight:800; font-size:34px; letter-spacing:-.9px; color:#F2EEF8;">Privacy Policy</h2>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; color:var(--accent);">01</span>
+          <h2 style="margin:0; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:34px; letter-spacing:-0.4px; color:var(--text);">Privacy Policy</h2>
         </div>
-        <p style="margin:0 0 44px; font-size:16.5px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">FORMnFUEL ("we", "us", "our") is committed to protecting your personal data. This privacy policy informs you about how we handle your personal data, your privacy rights, and how the law protects you.</p>
+        <p style="margin:0 0 44px; font-size:16.5px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">FORMnFUEL ("we", "us", "our") is committed to protecting your personal data. This privacy policy informs you about how we handle your personal data, your privacy rights, and how the law protects you.</p>
 
-        <h3 data-sub="s1-data" id="s1-data" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Data We Collect</h3>
-        <p style="margin:0 0 26px; font-size:16px; line-height:1.75; color:#A79EB8; max-width:760px;">Every data item collected and processed within FORMnFUEL, aligned with our database schema (<code style="font-family:'JetBrains Mono',monospace; font-size:13px; padding:2px 7px; border-radius:5px; background:rgba(192,132,252,.12); color:#D9B6FC;">user_body_profile</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:13px; padding:2px 7px; border-radius:5px; background:rgba(192,132,252,.12); color:#D9B6FC;">weight_log</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:13px; padding:2px 7px; border-radius:5px; background:rgba(192,132,252,.12); color:#D9B6FC;">diet_logs</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:13px; padding:2px 7px; border-radius:5px; background:rgba(192,132,252,.12); color:#D9B6FC;">workout_logs</code>) and storage buckets:</p>
+        <h3 data-sub="s1-data" id="s1-data" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Data We Collect</h3>
+        <p style="margin:0 0 26px; font-size:16px; line-height:1.75; color:var(--text-muted); max-width:760px;">Every data item collected and processed within FORMnFUEL, aligned with our database schema (<code style="font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; padding:2px 7px; border-radius:5px; background:var(--accent-fill); color:var(--accent-text);">user_body_profile</code>, <code style="font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; padding:2px 7px; border-radius:5px; background:var(--accent-fill); color:var(--accent-text);">weight_log</code>, <code style="font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; padding:2px 7px; border-radius:5px; background:var(--accent-fill); color:var(--accent-text);">diet_logs</code>, <code style="font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; padding:2px 7px; border-radius:5px; background:var(--accent-fill); color:var(--accent-text);">workout_logs</code>) and storage buckets:</p>
 
-        <div class="ff-tablewrap" style="border:1px solid rgba(255,255,255,.075); border-radius:14px; overflow:hidden; margin-bottom:48px; background:rgba(255,255,255,.016);">
+        <div class="ff-tablewrap" style="border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:48px; background:var(--card);">
           <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
             <colgroup>
               <col style="width:23%;">
@@ -228,211 +236,276 @@
               <col style="width:37%;">
             </colgroup>
             <thead>
-              <tr style="background:rgba(192,132,252,.07);">
-                <th style="text-align:left; padding:15px 20px; font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:#9C8FB0; border-bottom:1px solid rgba(255,255,255,.08);">Category</th>
-                <th style="text-align:left; padding:15px 20px; font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:#9C8FB0; border-bottom:1px solid rgba(255,255,255,.08);">Data Elements Collected</th>
-                <th style="text-align:left; padding:15px 20px; font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:#9C8FB0; border-bottom:1px solid rgba(255,255,255,.08);">Purpose &amp; Legal Basis</th>
+              <tr style="background:var(--accent-soft);">
+                <th style="text-align:left; padding:15px 20px; font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); border-bottom:1px solid var(--line);">Category</th>
+                <th style="text-align:left; padding:15px 20px; font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); border-bottom:1px solid var(--line);">Data Elements Collected</th>
+                <th style="text-align:left; padding:15px 20px; font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); border-bottom:1px solid var(--line);">Purpose &amp; Legal Basis</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td style="padding:20px; vertical-align:top; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#E4DCEF; border-bottom:1px solid rgba(255,255,255,.055);">Account Identity</td>
-                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3; border-bottom:1px solid rgba(255,255,255,.055);">Email address, username, first &amp; last name, Google Sign-In profile info (name, email, profile picture URL, Google user ID).</td>
-                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3; border-bottom:1px solid rgba(255,255,255,.055);">Account creation, user authentication, profile display.<br><span style="display:inline-block; margin-top:8px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8B7FA0;">Contractual Necessity · Art. 6(1)(b)</span></td>
+                <td style="padding:20px; vertical-align:top; font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); border-bottom:1px solid var(--line-soft);">Account Identity</td>
+                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Email address, username, first &amp; last name, Google Sign-In profile info (name, email, profile picture URL, Google user ID), Sign in with Apple details (name and email, which may be an Apple private-relay address).</td>
+                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Account creation, user authentication, profile display.<br><span style="display:inline-block; margin-top:8px; font-family:'Geist Mono',ui-monospace,monospace; font-size:11.5px; color:var(--text-dim);">Contractual Necessity · Art. 6(1)(b)</span></td>
               </tr>
               <tr>
-                <td style="padding:20px; vertical-align:top; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#E4DCEF; border-bottom:1px solid rgba(255,255,255,.055);">Physical &amp; Health Metrics</td>
-                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3; border-bottom:1px solid rgba(255,255,255,.055);">Height, weight history, target weight, age, birthdate, gender, body fat %, target body fat %, body fat estimation method, <strong style="color:#D6CDE4; font-weight:600;">physical limitations and injuries (free text)</strong>.</td>
-                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3; border-bottom:1px solid rgba(255,255,255,.055);">Calorie/macro recommendations, body composition tracking, workout safety tailoring.<br><span style="display:inline-block; margin-top:8px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8B7FA0;">Explicit Consent · Art. 9(2)(a) &amp; 6(1)(a)</span></td>
+                <td style="padding:20px; vertical-align:top; font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); border-bottom:1px solid var(--line-soft);">Physical &amp; Health Metrics</td>
+                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Height, weight history, target weight, age, birthdate, gender, body fat %, target body fat %, body fat estimation method, <strong style="color:var(--text-2); font-weight:600;">physical limitations and injuries (free text)</strong>.</td>
+                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Calorie/macro recommendations, body composition tracking, workout safety tailoring.<br><span style="display:inline-block; margin-top:8px; font-family:'Geist Mono',ui-monospace,monospace; font-size:11.5px; color:var(--text-dim);">Explicit Consent · Art. 9(2)(a) &amp; 6(1)(a)</span></td>
               </tr>
               <tr>
-                <td style="padding:20px; vertical-align:top; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#E4DCEF; border-bottom:1px solid rgba(255,255,255,.055);">Lifestyle &amp; Schedule</td>
-                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3; border-bottom:1px solid rgba(255,255,255,.055);">Food exclusions/allergies, dietary supplements, cuisine preferences, daily activity level, wake time, sleep time, workout time, average sleep hours.</td>
-                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3; border-bottom:1px solid rgba(255,255,255,.055);">Customizing meal plans, workout schedules, and recovery recommendations.<br><span style="display:inline-block; margin-top:8px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8B7FA0;">Contractual Necessity · Art. 6(1)(b)</span></td>
+                <td style="padding:20px; vertical-align:top; font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); border-bottom:1px solid var(--line-soft);">Lifestyle &amp; Schedule</td>
+                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Food exclusions/allergies, dietary supplements, cuisine preferences, daily activity level, wake time, sleep time, workout time, average sleep hours.</td>
+                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Customizing meal plans, workout schedules, and recovery recommendations.<br><span style="display:inline-block; margin-top:8px; font-family:'Geist Mono',ui-monospace,monospace; font-size:11.5px; color:var(--text-dim);">Contractual Necessity · Art. 6(1)(b)</span></td>
               </tr>
               <tr>
-                <td style="padding:20px; vertical-align:top; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#E4DCEF; border-bottom:1px solid rgba(255,255,255,.055);">Workout Performance</td>
-                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3; border-bottom:1px solid rgba(255,255,255,.055);">Exercise routines, custom exercises, set counts, target reps, weight lifted per set, Session RPE, set notes, workout fatigue feedback, adherence check-in notes &amp; reasons.</td>
-                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3; border-bottom:1px solid rgba(255,255,255,.055);">Logging training sessions, progressive overload tracking, PR detection, strength analytics.<br><span style="display:inline-block; margin-top:8px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8B7FA0;">Contractual Necessity · Art. 6(1)(b)</span></td>
+                <td style="padding:20px; vertical-align:top; font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); border-bottom:1px solid var(--line-soft);">Workout Performance</td>
+                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Exercise routines, custom exercises, set counts, target reps, weight lifted per set, Session RPE, set notes, workout fatigue feedback, adherence check-in notes &amp; reasons.</td>
+                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Logging training sessions, progressive overload tracking, PR detection, strength analytics.<br><span style="display:inline-block; margin-top:8px; font-family:'Geist Mono',ui-monospace,monospace; font-size:11.5px; color:var(--text-dim);">Contractual Necessity · Art. 6(1)(b)</span></td>
               </tr>
               <tr>
-                <td style="padding:20px; vertical-align:top; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#E4DCEF; border-bottom:1px solid rgba(255,255,255,.055);">Diet &amp; Meal Logs</td>
-                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3; border-bottom:1px solid rgba(255,255,255,.055);">Meals logged, food quantities, custom recipes, daily macro totals (protein, carbs, fat), diet phase status (Cut/Bulk/Maintenance/Hold).</td>
-                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3; border-bottom:1px solid rgba(255,255,255,.055);">Tracking nutritional intake, diet phase progression, energy balance.<br><span style="display:inline-block; margin-top:8px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8B7FA0;">Contractual Necessity · Art. 6(1)(b)</span></td>
+                <td style="padding:20px; vertical-align:top; font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); border-bottom:1px solid var(--line-soft);">Diet &amp; Meal Logs</td>
+                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Meals logged, food quantities, custom recipes, daily macro totals (protein, carbs, fat), diet phase status (Cut/Bulk/Maintenance/Hold).</td>
+                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Tracking nutritional intake, diet phase progression, energy balance.<br><span style="display:inline-block; margin-top:8px; font-family:'Geist Mono',ui-monospace,monospace; font-size:11.5px; color:var(--text-dim);">Contractual Necessity · Art. 6(1)(b)</span></td>
               </tr>
               <tr>
-                <td style="padding:20px; vertical-align:top; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#E4DCEF;">Media &amp; Photos</td>
-                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3;"><strong style="color:#D6CDE4; font-weight:600;">Setup progress photos:</strong> up to 4 body photos uploaded during onboarding.<br><strong style="color:#D6CDE4; font-weight:600;">Weight tracker one-off photos:</strong> photos submitted for quick body fat estimation.</td>
-                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:#A197B3;">Setup photos are stored in a private Supabase bucket (<code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:1px 6px; border-radius:5px; background:rgba(192,132,252,.12); color:#D9B6FC;">body-photos</code>) accessible only to the authenticated user. One-off estimation photos are transmitted via HTTPS to the AI proxy, analyzed in-memory, and <strong style="color:#D6CDE4; font-weight:600;">immediately discarded without permanent storage</strong>.</td>
+                <td style="padding:20px; vertical-align:top; font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); border-bottom:1px solid var(--line-soft);">Purchases &amp; Subscriptions</td>
+                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Subscription status and plan, whether it is a trial, which store you bought through, and purchase, renewal and billing-retry dates, linked to your account&rsquo;s random ID. Your App Store / Google Play transaction records are held by our subscriptions provider, RevenueCat. <strong style="color:var(--text-2); font-weight:600;">Payment card details are handled entirely by Apple or Google</strong> and never reach us.</td>
+                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Unlocking paid features and keeping your subscription in sync across devices.<br><span style="display:inline-block; margin-top:8px; font-family:'Geist Mono',ui-monospace,monospace; font-size:11.5px; color:var(--text-dim);">Contractual Necessity · Art. 6(1)(b)</span></td>
+              </tr>
+              <tr>
+                <td style="padding:20px; vertical-align:top; font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); border-bottom:1px solid var(--line-soft);">Diagnostics &amp; Crash Reports</td>
+                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">When the app or our server hits an error: the error message and where in the code it happened, device details (such as model, operating system, language, time zone and screen size) and app version, the screens visited and controls tapped just before it (never what was on screen), and your account&rsquo;s random ID. The app also sends performance timings (how long screens and network requests took, from about 1 in 10 sessions), basic session statistics (when a session started, how long it lasted, and whether it crashed), and a short log of key steps you take in the app &mdash; such as &ldquo;diet quiz submitted&rdquo; or &ldquo;workout saved&rdquo; &mdash; recording that the step happened, never the values you entered. If you use <em>Report a problem</em>, the message you write is sent too. <strong style="color:var(--text-2); font-weight:600;">Your name, email, IP address, body metrics, meals, health answers and photos are excluded</strong> from all of these.</td>
+                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted); border-bottom:1px solid var(--line-soft);">Finding and fixing crashes and bugs, and answering the problems you report.<br><span style="display:inline-block; margin-top:8px; font-family:'Geist Mono',ui-monospace,monospace; font-size:11.5px; color:var(--text-dim);">Legitimate Interests · Art. 6(1)(f)</span></td>
+              </tr>
+              <tr>
+                <td style="padding:20px; vertical-align:top; font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text);">Media &amp; Photos</td>
+                <td data-label="Collected" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted);"><strong style="color:var(--text-2); font-weight:600;">Setup progress photos:</strong> up to 4 body photos uploaded during onboarding.<br><strong style="color:var(--text-2); font-weight:600;">Weight tracker one-off photos:</strong> photos submitted for quick body fat estimation.</td>
+                <td data-label="Purpose &amp; legal basis" style="padding:20px; vertical-align:top; font-size:14.5px; line-height:1.65; color:var(--text-muted);">Estimating body fat percentage, and showing your own physique progression over time. Photographs of your body are health data, and are processed only with your explicit consent — given by choosing to upload one. Every screen that offers this also accepts a typed figure instead, so a photo is never required to use the app.<br><br>Setup photos are stored in a private Supabase bucket (<code style="font-family:'Geist Mono',ui-monospace,monospace; font-size:12.5px; padding:1px 6px; border-radius:5px; background:var(--accent-fill); color:var(--accent-text);">body-photos</code>) reachable only through short-lived signed links issued to the account that owns them. One-off estimation photos are transmitted via HTTPS to the AI proxy, analyzed in memory, and <strong style="color:var(--text-2); font-weight:600;">discarded without ever being stored</strong>.<br><span style="display:inline-block; margin-top:8px; font-family:'Geist Mono',ui-monospace,monospace; font-size:11.5px; color:var(--text-dim);">Explicit Consent · Art. 9(2)(a) &amp; 6(1)(a)</span></td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 data-sub="s1-auth" id="s1-auth" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Authentication &amp; Passwords</h3>
-        <p style="margin:0 0 48px; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">FORMnFUEL <strong style="color:#DED6EA; font-weight:600;">does not hold or manage plain-text passwords</strong>. User authentication is powered exclusively by Supabase Auth. Passwords are securely hashed using one-way cryptographic algorithms (Argon2 / bcrypt) by Supabase infrastructure. FORMnFUEL application code and proxy servers never receive, process, or store plain-text passwords.</p>
+        <h3 data-sub="s1-auth" id="s1-auth" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Authentication &amp; Passwords</h3>
+        <p style="margin:0 0 48px; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">FORMnFUEL <strong style="color:var(--text-2); font-weight:600;">does not hold or manage plain-text passwords</strong>. User authentication is powered exclusively by Supabase Auth. Passwords are securely hashed using one-way cryptographic algorithms (Argon2 / bcrypt) by Supabase infrastructure. FORMnFUEL application code and proxy servers never receive, process, or store plain-text passwords.</p>
 
-        <h3 data-sub="s1-third" id="s1-third" style="scroll-margin-top:88px; margin:0 0 20px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Third-Party Services &amp; Data Processors</h3>
+        <h3 data-sub="s1-third" id="s1-third" style="scroll-margin-top:88px; margin:0 0 20px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Third-Party Services &amp; Data Processors</h3>
         <div class="ff-grid3" style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:28px;">
-          <div style="padding:20px; border-radius:13px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#EBE5F3; margin-bottom:5px;">Supabase Inc.</div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#7E7391; margin-bottom:12px;">Database &amp; Auth</div>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A197B3;">Primary cloud infrastructure. Data stored in region <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:1px 6px; border-radius:5px; background:rgba(192,132,252,.12); color:#D9B6FC;">ca-central-1</code> (Montreal, Canada), encrypted in transit via TLS/HTTPS and at rest.</p>
+          <div style="padding:20px; border-radius:13px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:5px;">Supabase Inc.</div>
+            <div style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:12px;">Database &amp; Auth</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Primary cloud infrastructure. Data stored in region <code style="font-family:'Geist Mono',ui-monospace,monospace; font-size:12.5px; padding:1px 6px; border-radius:5px; background:var(--accent-fill); color:var(--accent-text);">ca-central-1</code> (Montreal, Canada), encrypted in transit via TLS/HTTPS and at rest.</p>
           </div>
-          <div style="padding:20px; border-radius:13px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#EBE5F3; margin-bottom:5px;">Google LLC</div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#7E7391; margin-bottom:12px;">Sign-In &amp; Gemini AI</div>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A197B3;">Google Sign-In processes identity tokens. The Gemini API processes prompt text and image payloads in-memory via our secure proxy over TLS. User data is not sold or used to train public models.</p>
+          <div style="padding:20px; border-radius:13px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:5px;">Google LLC</div>
+            <div style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:12px;">Sign-In &amp; Gemini AI</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Google Sign-In processes identity tokens. The Gemini API processes prompt text and image payloads via our secure proxy over TLS &mdash; including the health details and photos you submit for AI features. User data is not sold or used to train public models.</p>
           </div>
-          <div style="padding:20px; border-radius:13px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#EBE5F3; margin-bottom:5px;">FatSecret API</div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#7E7391; margin-bottom:12px;">Nutrition Database</div>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A197B3;">Used to search food databases for nutrition facts. Only food search query strings are passed — no user profile, email, or identity data is transmitted.</p>
+          <div style="padding:20px; border-radius:13px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:5px;">FatSecret API</div>
+            <div style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:12px;">Nutrition Database</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Used to search food databases for nutrition facts. Only food search query strings are passed — no user profile, email, or identity data is transmitted.</p>
+          </div>
+          <div style="padding:20px; border-radius:13px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:5px;">RevenueCat, Inc.</div>
+            <div style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:12px;">Subscriptions</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Manages in-app subscriptions on top of the App Store and Google Play. Receives your account&rsquo;s random ID, your store purchase records, and basic device and app details (device model, operating system and app version, language and store country, and on iPhone an app-specific device identifier) &mdash; no name, email, or health data. Payment details stay with Apple or Google.</p>
+          </div>
+          <div style="padding:20px; border-radius:13px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:5px;">Sentry (Functional Software, Inc.)</div>
+            <div style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:12px;">Crash &amp; Error Reporting</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Receives crash and error reports from the app and our server, plus performance timings from about 1 in 10 app sessions, basic session statistics, a log of key app steps (never the values you entered), and any message you send through <em>Report a problem</em>. Reports include device and app details (such as model, operating system, language, time zone, screen size and app version) and your account&rsquo;s random ID. Names, emails, IP addresses and health data are excluded. Stored in the United States and deleted automatically within 90 days.</p>
+          </div>
+          <div style="padding:20px; border-radius:13px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:5px;">Railway Corp.</div>
+            <div style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:12px;">AI Proxy Hosting</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Hosts, in the European Union (Netherlands), the server that relays AI requests to Google Gemini and food searches to FatSecret, so it handles the health details and photos you submit for AI features. Photos are not stored. Its logs may include your account&rsquo;s random ID and food search text, and are deleted automatically after a short period (currently 7 days).</p>
+          </div>
+          <div style="padding:20px; border-radius:13px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:5px;">Expo (650 Industries, Inc.)</div>
+            <div style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:12px;">App Updates</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Delivers app updates. Each update check sends a random per-install identifier and your device&rsquo;s IP address &mdash; no account or health data.</p>
+          </div>
+          <div style="padding:20px; border-radius:13px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:5px;">Apple Inc.</div>
+            <div style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:12px;">Sign in with Apple &amp; App Store</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">If you choose Sign in with Apple, Apple shares your name and email (or a private-relay address) to create your account. App Store purchases are processed by Apple.</p>
+          </div>
+          <div style="padding:20px; border-radius:13px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:5px;">Resend</div>
+            <div style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:12px;">Account Emails</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Delivers account emails &mdash; sign-up verification codes and password resets &mdash; from <code style="font-family:'Geist Mono',ui-monospace,monospace; font-size:12.5px; padding:1px 6px; border-radius:5px; background:var(--accent-fill); color:var(--accent-text);">noreply@formnfuel.app</code>. Receives your email address and the content of those emails; no health data.</p>
           </div>
         </div>
 
-        <div style="padding:22px 24px; border-radius:14px; background:rgba(52,211,153,.055); border:1px solid rgba(52,211,153,.25); margin-bottom:48px;">
+        <h3 data-sub="s1-transfers" id="s1-transfers" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">International Data Transfers</h3>
+        <p style="margin:0 0 28px; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">Your account and health records are stored in Canada (Supabase, Montreal). Some of the services listed above &mdash; Google, Apple, RevenueCat, Sentry, FatSecret, Railway, Expo and Resend &mdash; process data in <strong style="color:var(--text-2); font-weight:600;">the United States, the European Union and other countries</strong>, where privacy laws may differ from those where you live. Each receives only what it needs to perform its function for FORMnFUEL, as described above; Google&rsquo;s Gemini API and our proxy host receive the health details and photos you choose to submit for AI features. A few screens also load an open-source graphics library from public content networks (Cloudflare and esm.sh), which see your device&rsquo;s IP address but no account or health data.</p>
+
+        <div style="padding:22px 24px; border-radius:14px; background:var(--ok-fill); border:1px solid var(--ok-line); margin-bottom:48px;">
           <div style="display:flex; align-items:center; gap:9px; margin-bottom:10px;">
-            <span style="width:6px; height:6px; border-radius:50%; background:#34D399; box-shadow:0 0 10px rgba(52,211,153,.9);"></span>
-            <span style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:15px; color:#6EE7B7;">Strict No-Data-Sale Policy</span>
+            <span style="width:6px; height:6px; border-radius:50%; background:var(--ok); box-shadow:0 0 10px var(--ok-glow);"></span>
+            <span style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:15px; color:var(--ok-text);">Strict No-Data-Sale Policy</span>
           </div>
-          <p style="margin:0; font-size:15.5px; line-height:1.7; color:#B4C9C0;">FORMnFUEL <strong style="color:#E4F5EE; font-weight:600;">does not sell, rent, or monetize your personal data, body metrics, health notes, or photos</strong> with ad networks, data brokers, or third parties.</p>
+          <p style="margin:0; font-size:15.5px; line-height:1.7; color:var(--ok-body);">FORMnFUEL <strong style="color:var(--ok-strong); font-weight:600;">does not sell, rent, or monetize your personal data, body metrics, health notes, or photos</strong> with ad networks, data brokers, or third parties.</p>
         </div>
 
-        <h3 data-sub="s1-kids" id="s1-kids" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Children's Privacy (Under-16 Handling)</h3>
-        <p style="margin:0; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">FORMnFUEL is strictly intended for individuals <strong style="color:#DED6EA; font-weight:600;">aged 16 and older</strong>. We do not knowingly collect, solicit, or maintain personal data from individuals under 16 years of age. If we become aware that an account has been created by or contains personal data of a person under 16, we will immediately terminate the account and purge all associated personal data from our active databases.</p>
+        <h3 data-sub="s1-kids" id="s1-kids" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Children's Privacy (Under-16 Handling)</h3>
+        <p style="margin:0; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">FORMnFUEL is strictly intended for individuals <strong style="color:var(--text-2); font-weight:600;">aged 16 and older</strong>. We do not knowingly collect, solicit, or maintain personal data from individuals under 16 years of age. If we become aware that an account has been created by or contains personal data of a person under 16, we will immediately terminate the account and purge all associated personal data from our active databases.</p>
       </section>
 
-      <section data-sec="sec-2" id="sec-2" style="scroll-margin-top:76px; padding-top:72px; margin-top:64px; border-top:1px solid rgba(255,255,255,.07);">
+      <section data-sec="sec-2" id="sec-2" style="scroll-margin-top:76px; padding-top:72px; margin-top:64px; border-top:1px solid var(--line);">
         <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:30px;">
-          <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent);">02</span>
-          <h2 style="margin:0; font-family:'Plus Jakarta Sans'; font-weight:800; font-size:34px; letter-spacing:-.9px; color:#F2EEF8;">Terms of Use</h2>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; color:var(--accent);">02</span>
+          <h2 style="margin:0; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:34px; letter-spacing:-0.4px; color:var(--text);">Terms of Use</h2>
         </div>
 
-        <h3 data-sub="s2-age" id="s2-age" style="scroll-margin-top:88px; margin:0 0 18px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Acceptance &amp; Age Representation Warranty</h3>
-        <div style="padding:22px 24px; border-radius:14px; background:rgba(245,165,36,.055); border:1px solid rgba(245,165,36,.24); margin-bottom:44px;">
+        <h3 data-sub="s2-age" id="s2-age" style="scroll-margin-top:88px; margin:0 0 18px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Acceptance &amp; Age Representation Warranty</h3>
+        <div style="padding:22px 24px; border-radius:14px; background:var(--warn-fill); border:1px solid var(--warn-line); margin-bottom:44px;">
           <div style="display:flex; align-items:center; gap:9px; margin-bottom:10px;">
-            <span style="width:6px; height:6px; border-radius:50%; background:#F5A524; box-shadow:0 0 10px rgba(245,165,36,.9);"></span>
-            <span style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:15px; color:#F7C46B;">Age Requirement Warranty (16+)</span>
+            <span style="width:6px; height:6px; border-radius:50%; background:var(--warn); box-shadow:0 0 10px var(--warn-glow);"></span>
+            <span style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:15px; color:var(--warn-text);">Age Requirement Warranty (16+)</span>
           </div>
-          <p style="margin:0; font-size:15.5px; line-height:1.7; color:#C8BCA8;">By downloading, installing, registering, or using FORMnFUEL, you represent and warrant that you are <strong style="color:#F6EEDF; font-weight:600;">at least 16 years of age</strong>. If you are under 16, you are expressly prohibited from registering an account or using FORMnFUEL.</p>
+          <p style="margin:0; font-size:15.5px; line-height:1.7; color:var(--warn-body);">By downloading, installing, registering, or using FORMnFUEL, you represent and warrant that you are <strong style="color:var(--warn-strong); font-weight:600;">at least 16 years of age</strong>. If you are under 16, you are expressly prohibited from registering an account or using FORMnFUEL.</p>
         </div>
 
-        <h3 data-sub="s2-ip" id="s2-ip" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Unauthorized Activities &amp; Intellectual Property</h3>
-        <p style="margin:0 0 44px; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">All software, visual interfaces, UI design, icons, custom algorithms, and database schemas are the intellectual property of FORMnFUEL (Neeraj Ghansela). You agree not to perform unauthorized reverse engineering, decompilation, scraping, or redistribution of any part of the application.</p>
+        <h3 data-sub="s2-ip" id="s2-ip" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Unauthorized Activities &amp; Intellectual Property</h3>
+        <p style="margin:0 0 44px; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">All software, visual interfaces, UI design, icons, custom algorithms, and database schemas are the intellectual property of FORMnFUEL (Neeraj Ghansela). You agree not to perform unauthorized reverse engineering, decompilation, scraping, or redistribution of any part of the application.</p>
 
-        <h3 data-sub="s2-law" id="s2-law" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Governing Law &amp; Jurisdiction</h3>
-        <p style="margin:0 0 44px; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">These Terms of Use and any disputes arising out of or related to FORMnFUEL shall be governed by and construed in accordance with the laws of the <strong style="color:#DED6EA; font-weight:600;">Province of Ontario</strong> and the federal laws of <strong style="color:#DED6EA; font-weight:600;">Canada</strong> applicable therein, without regard to conflict of law principles.</p>
+        <h3 data-sub="s2-law" id="s2-law" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Governing Law &amp; Jurisdiction</h3>
+        <p style="margin:0 0 44px; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">These Terms of Use and any disputes arising out of or related to FORMnFUEL shall be governed by and construed in accordance with the laws of the <strong style="color:var(--text-2); font-weight:600;">Province of Ontario</strong> and the federal laws of <strong style="color:var(--text-2); font-weight:600;">Canada</strong> applicable therein, without regard to conflict of law principles.</p>
 
-        <h3 data-sub="s2-liability" id="s2-liability" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Limitation of Liability</h3>
-        <p style="margin:0; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">To the maximum extent permitted by applicable law, FORMnFUEL, its developer, and affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues. In no event shall our aggregate liability exceed the amount paid by you to FORMnFUEL in the twelve (12) months preceding the claim, or $50 CAD, whichever is greater.</p>
+        <h3 data-sub="s2-liability" id="s2-liability" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Limitation of Liability</h3>
+        <p style="margin:0 0 28px; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">To the maximum extent permitted by applicable law, FORMnFUEL, its developer, and affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues. In no event shall our aggregate liability exceed the amount paid by you to FORMnFUEL in the twelve (12) months preceding the claim, or $50 CAD, whichever is greater.</p>
+
+        <h3 data-sub="s2-warranty" id="s2-warranty" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Warranty Disclaimer</h3>
+        <p style="margin:0 0 28px; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">FORMnFUEL is provided on an <strong style="color:var(--text-2); font-weight:600;">&ldquo;as is&rdquo;</strong> and <strong style="color:var(--text-2); font-weight:600;">&ldquo;as available&rdquo;</strong> basis, without warranties of any kind, whether express or implied, including but not limited to the implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the service will be uninterrupted, error-free, or that any plan, target, or estimate it generates will produce a particular result. <strong style="color:var(--text-2); font-weight:600;">Nothing in this section excludes or limits any warranty, right, or remedy that cannot lawfully be excluded or limited</strong> — including rights you may have under the Ontario <em>Consumer Protection Act</em>, other applicable Canadian consumer legislation, or mandatory consumer protections in your own country.</p>
+
+        <h3 data-sub="s2-termination" id="s2-termination" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Suspension &amp; Termination</h3>
+        <p style="margin:0; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">You may end this agreement at any time by deleting your account (see <a href="#sec-4" style="color:var(--accent-text); text-decoration:none; border-bottom:1px solid var(--accent-line);">Account Deletion</a>), which removes your data as described there. We may suspend or terminate access where these Terms are breached, where an account is found to belong to someone under 16, or where we are required to by law. Except where immediate action is necessary — a legal obligation, a security risk, or the protection of another user — we will give notice and, where the issue can be put right, a reasonable opportunity to do so. If we terminate your account, you may request deletion or a copy of your data by email before it is removed.</p>
       </section>
 
-      <section data-sec="sec-3" id="sec-3" style="scroll-margin-top:76px; padding-top:72px; margin-top:64px; border-top:1px solid rgba(255,255,255,.07);">
+      <section data-sec="sec-3" id="sec-3" style="scroll-margin-top:76px; padding-top:72px; margin-top:64px; border-top:1px solid var(--line);">
         <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:30px;">
-          <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent);">03</span>
-          <h2 style="margin:0; font-family:'Plus Jakarta Sans'; font-weight:800; font-size:34px; letter-spacing:-.9px; color:#F2EEF8;">Health Disclaimer</h2>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; color:var(--accent);">03</span>
+          <h2 style="margin:0; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:34px; letter-spacing:-0.4px; color:var(--text);">Health Disclaimer</h2>
         </div>
 
-        <h3 data-sub="s3-notmedical" id="s3-notmedical" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Not Medical Advice</h3>
-        <p style="margin:0 0 44px; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">FORMnFUEL provides general fitness and nutrition information for educational purposes only. It is <strong style="color:#DED6EA; font-weight:600;">not a medical device and does not provide medical advice, diagnosis, or treatment</strong>. Always consult a qualified physician or registered dietitian before starting a training program, changing your diet, or acting on any recommendation in the app — particularly if you are pregnant, managing a chronic condition, taking medication, or recovering from injury.</p>
+        <h3 data-sub="s3-notmedical" id="s3-notmedical" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Not Medical Advice</h3>
+        <p style="margin:0 0 44px; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">FORMnFUEL provides general fitness and nutrition information for educational purposes only. It is <strong style="color:var(--text-2); font-weight:600;">not a medical device and does not provide medical advice, diagnosis, or treatment</strong>. Always consult a qualified physician or registered dietitian before starting a training program, changing your diet, or acting on any recommendation in the app — particularly if you are pregnant, managing a chronic condition, taking medication, or recovering from injury.</p>
 
-        <h3 data-sub="s3-ai" id="s3-ai" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">AI-Generated Guidance</h3>
-        <p style="margin:0 0 44px; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">Workout plans, calorie and macro targets, body fat estimates, and meal suggestions are generated by automated models from the information you provide. Outputs are estimates and may be inaccurate or incomplete. You are responsible for reviewing every plan for suitability, adjusting loads and portions to your own capacity, and stopping any exercise that causes pain.</p>
+        <h3 data-sub="s3-ai" id="s3-ai" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">AI-Generated Guidance</h3>
+        <p style="margin:0 0 44px; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">Workout plans, calorie and macro targets, body fat estimates, and meal suggestions are generated by automated models from the information you provide. Outputs are estimates and may be inaccurate or incomplete. You are responsible for reviewing every plan for suitability, adjusting loads and portions to your own capacity, and stopping any exercise that causes pain.</p>
 
-        <h3 data-sub="s3-risk" id="s3-risk" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Assumption of Risk</h3>
-        <p style="margin:0; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">Physical exercise carries inherent risk of injury. By using FORMnFUEL you voluntarily assume that risk and agree that the developer and affiliates are not liable for any injury, health complication, or loss arising from your use of the app or its recommendations.</p>
+        <h3 data-sub="s3-risk" id="s3-risk" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Assumption of Risk</h3>
+        <p style="margin:0; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">Physical exercise carries inherent risk of injury. By using FORMnFUEL you voluntarily assume that risk and agree that the developer and affiliates are not liable for any injury, health complication, or loss arising from your use of the app or its recommendations.</p>
       </section>
 
-      <section data-sec="sec-4" id="sec-4" style="scroll-margin-top:76px; padding-top:72px; margin-top:64px; border-top:1px solid rgba(255,255,255,.07);">
+      <section data-sec="sec-4" id="sec-4" style="scroll-margin-top:76px; padding-top:72px; margin-top:64px; border-top:1px solid var(--line);">
         <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:30px;">
-          <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent);">04</span>
-          <h2 style="margin:0; font-family:'Plus Jakarta Sans'; font-weight:800; font-size:34px; letter-spacing:-.9px; color:#F2EEF8;">Account Deletion</h2>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; color:var(--accent);">04</span>
+          <h2 style="margin:0; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:34px; letter-spacing:-0.4px; color:var(--text);">Account Deletion</h2>
         </div>
 
-        <h3 data-sub="s4-how" id="s4-how" style="scroll-margin-top:88px; margin:0 0 20px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Deleting Your Account In-App</h3>
+        <h3 data-sub="s4-how" id="s4-how" style="scroll-margin-top:88px; margin:0 0 20px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Deleting Your Account In-App</h3>
         <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:44px; max-width:760px;">
-          <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; border-radius:12px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <span style="flex:0 0 auto; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent); padding-top:2px;">01</span>
-            <span style="font-size:15.5px; line-height:1.6; color:#A79EB8;">Tap your avatar (top header) in the FORMnFUEL app.</span>
+          <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; border-radius:12px; background:var(--card); border:1px solid var(--line);">
+            <span style="flex:0 0 auto; font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; color:var(--accent); padding-top:2px;">01</span>
+            <span style="font-size:15.5px; line-height:1.6; color:var(--text-muted);">Tap your avatar (top header) in the FORMnFUEL app.</span>
           </div>
-          <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; border-radius:12px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <span style="flex:0 0 auto; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent); padding-top:2px;">02</span>
-            <span style="font-size:15.5px; line-height:1.6; color:#A79EB8;">Select <strong style="color:#DED6EA; font-weight:600;">Settings</strong>, scroll to the bottom, tap <strong style="color:#DED6EA; font-weight:600;">Delete my account</strong>, and confirm <strong style="color:#DED6EA; font-weight:600;">Delete everything</strong>.</span>
+          <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; border-radius:12px; background:var(--card); border:1px solid var(--line);">
+            <span style="flex:0 0 auto; font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; color:var(--accent); padding-top:2px;">02</span>
+            <span style="font-size:15.5px; line-height:1.6; color:var(--text-muted);">Select <strong style="color:var(--text-2); font-weight:600;">Settings</strong>, scroll to the bottom, tap <strong style="color:var(--text-2); font-weight:600;">Delete my account</strong>, and confirm <strong style="color:var(--text-2); font-weight:600;">Delete everything</strong>.</span>
           </div>
-          <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; border-radius:12px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <span style="flex:0 0 auto; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent); padding-top:2px;">03</span>
-            <span style="font-size:15.5px; line-height:1.6; color:#A79EB8;">Deletion executes immediately — no waiting period, no reactivation.</span>
+          <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 20px; border-radius:12px; background:var(--card); border:1px solid var(--line);">
+            <span style="flex:0 0 auto; font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; color:var(--accent); padding-top:2px;">03</span>
+            <span style="font-size:15.5px; line-height:1.6; color:var(--text-muted);">Deletion executes immediately — no waiting period, no reactivation.</span>
           </div>
         </div>
 
-        <h3 data-sub="s4-what" id="s4-what" style="scroll-margin-top:88px; margin:0 0 16px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">What Gets Erased</h3>
-        <p style="margin:0 0 18px; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px;">Deleting your account permanently removes every record tied to your user ID:</p>
+        <h3 data-sub="s4-what" id="s4-what" style="scroll-margin-top:88px; margin:0 0 16px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">What Gets Erased</h3>
+        <p style="margin:0 0 18px; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px;">Deleting your account permanently removes every record tied to your user ID:</p>
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;">
-          <span style="font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:rgba(192,132,252,.1); border:1px solid rgba(192,132,252,.2); color:#D9B6FC;">user_body_profile</span>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:rgba(192,132,252,.1); border:1px solid rgba(192,132,252,.2); color:#D9B6FC;">weight_log</span>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:rgba(192,132,252,.1); border:1px solid rgba(192,132,252,.2); color:#D9B6FC;">diet_logs</span>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:rgba(192,132,252,.1); border:1px solid rgba(192,132,252,.2); color:#D9B6FC;">workout_logs</span>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:rgba(192,132,252,.1); border:1px solid rgba(192,132,252,.2); color:#D9B6FC;">body-photos</span>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:rgba(192,132,252,.1); border:1px solid rgba(192,132,252,.2); color:#D9B6FC;">auth.users</span>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:var(--accent-fill); border:1px solid var(--accent-line); color:var(--accent-text);">user_body_profile</span>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:var(--accent-fill); border:1px solid var(--accent-line); color:var(--accent-text);">weight_log</span>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:var(--accent-fill); border:1px solid var(--accent-line); color:var(--accent-text);">diet_logs</span>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:var(--accent-fill); border:1px solid var(--accent-line); color:var(--accent-text);">workout_logs</span>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:var(--accent-fill); border:1px solid var(--accent-line); color:var(--accent-text);">body-photos</span>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:12.5px; padding:7px 12px; border-radius:8px; background:var(--accent-fill); border:1px solid var(--accent-line); color:var(--accent-text);">auth.users</span>
         </div>
-        <p style="margin:0 0 44px; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">This includes your body metrics, injury notes, meal and training history, uploaded progress photos, and authentication record.</p>
+        <p style="margin:0 0 44px; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">This includes your body metrics, injury notes, meal and training history, uploaded progress photos, and authentication record.</p>
 
-        <h3 data-sub="s4-retention" id="s4-retention" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Retention &amp; Backups</h3>
-        <p style="margin:0; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">Active database records are purged immediately. Encrypted infrastructure backups held by our hosting provider roll off within 30 days, after which no copy of your data remains. We retain no anonymized derivative of your health data after deletion.</p>
+        <h3 data-sub="s4-retention" id="s4-retention" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Retention &amp; Backups</h3>
+        <p style="margin:0; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">Active database records and photos are deleted immediately. Encrypted infrastructure backups held by our hosting provider roll off within 30 days, and our server logs within 7 days. Error reports held by our crash-reporting provider carry at most your account&rsquo;s random ID &mdash; never your health data &mdash; and are deleted automatically within 90 days of being recorded. Your purchase history stays with Apple or Google, and with our subscriptions provider RevenueCat, linked only to your account&rsquo;s random ID; you can ask us to delete the RevenueCat record. We keep a de-identified record of AI usage (the feature used and its size &mdash; no content and no link to you) for cost accounting. We retain no anonymized derivative of your health data after deletion.</p>
       </section>
 
-      <section data-sec="sec-5" id="sec-5" style="scroll-margin-top:76px; padding-top:72px; margin-top:64px; border-top:1px solid rgba(255,255,255,.07);">
+      <section data-sec="sec-5" id="sec-5" style="scroll-margin-top:76px; padding-top:72px; margin-top:64px; border-top:1px solid var(--line);">
         <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:30px;">
-          <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent);">05</span>
-          <h2 style="margin:0; font-family:'Plus Jakarta Sans'; font-weight:800; font-size:34px; letter-spacing:-.9px; color:#F2EEF8;">Rights &amp; Governance</h2>
+          <span style="font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; color:var(--accent);">05</span>
+          <h2 style="margin:0; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:34px; letter-spacing:-0.4px; color:var(--text);">Rights &amp; Governance</h2>
         </div>
 
-        <h3 data-sub="s5-rights" id="s5-rights" style="scroll-margin-top:88px; margin:0 0 20px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Your Rights</h3>
+        <h3 data-sub="s5-rights" id="s5-rights" style="scroll-margin-top:88px; margin:0 0 20px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Your Rights</h3>
         <div class="ff-grid2" style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:44px;">
-          <div style="padding:18px 20px; border-radius:12px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#EBE5F3; margin-bottom:6px;">Access &amp; Portability</div>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A197B3;">Request a copy of all personal data we hold about you in a structured, machine-readable format.</p>
+          <div style="padding:18px 20px; border-radius:12px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:6px;">Access &amp; Portability</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Request a copy of all personal data we hold about you in a structured, machine-readable format.</p>
           </div>
-          <div style="padding:18px 20px; border-radius:12px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#EBE5F3; margin-bottom:6px;">Rectification</div>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A197B3;">Correct inaccurate or incomplete profile, body metric, or log data — most fields are editable directly in-app.</p>
+          <div style="padding:18px 20px; border-radius:12px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:6px;">Rectification</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Correct inaccurate or incomplete profile, body metric, or log data — most fields are editable directly in-app.</p>
           </div>
-          <div style="padding:18px 20px; border-radius:12px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#EBE5F3; margin-bottom:6px;">Erasure</div>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A197B3;">Delete your account and all associated health data at any time, as described in section 04.</p>
+          <div style="padding:18px 20px; border-radius:12px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:6px;">Erasure</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Delete your account and all associated health data at any time, as described in section 04.</p>
           </div>
-          <div style="padding:18px 20px; border-radius:12px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#EBE5F3; margin-bottom:6px;">Withdraw Consent</div>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A197B3;">Withdraw consent for processing of special-category health data. Withdrawal ends personalized planning features.</p>
+          <div style="padding:18px 20px; border-radius:12px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:6px;">Withdraw Consent</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Withdraw consent for processing of special-category health data. Withdrawal ends personalized planning features.</p>
           </div>
-          <div style="padding:18px 20px; border-radius:12px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#EBE5F3; margin-bottom:6px;">Restriction &amp; Objection</div>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A197B3;">Ask us to restrict processing, or object to a particular use of your data.</p>
+          <div style="padding:18px 20px; border-radius:12px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:6px;">Restriction &amp; Objection</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Ask us to restrict processing, or object to a particular use of your data.</p>
           </div>
-          <div style="padding:18px 20px; border-radius:12px; background:rgba(255,255,255,.022); border:1px solid rgba(255,255,255,.07);">
-            <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14.5px; color:#EBE5F3; margin-bottom:6px;">Complaint</div>
-            <p style="margin:0; font-size:14px; line-height:1.65; color:#A197B3;">Lodge a complaint with the Office of the Privacy Commissioner of Canada or your local EU supervisory authority.</p>
+          <div style="padding:18px 20px; border-radius:12px; background:var(--card); border:1px solid var(--line);">
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14.5px; color:var(--text); margin-bottom:6px;">Complaint</div>
+            <p style="margin:0; font-size:14px; line-height:1.65; color:var(--text-muted);">Lodge a complaint with the Office of the Privacy Commissioner of Canada or your local EU supervisory authority.</p>
           </div>
         </div>
 
-        <h3 data-sub="s5-request" id="s5-request" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Making a Request</h3>
-        <p style="margin:0 0 24px; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">Send requests from the email address tied to your account. We verify identity before releasing or deleting data and respond within 30 days.</p>
-        <div class="ff-contact" style="display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px 26px; border-radius:14px; background:linear-gradient(120deg,rgba(192,132,252,.09),rgba(52,211,153,.05)); border:1px solid rgba(192,132,252,.2); margin-bottom:44px; max-width:760px;">
+        <h3 data-sub="s5-request" id="s5-request" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Making a Request</h3>
+        <p style="margin:0 0 24px; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">Send requests from the email address tied to your account. We verify identity before releasing or deleting data and respond within 30 days.</p>
+        <div class="ff-contact" style="display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px 26px; border-radius:14px; background:linear-gradient(120deg,var(--accent-fill),var(--ok-fill)); border:1px solid var(--accent-line); margin-bottom:44px; max-width:760px;">
           <div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:#8F82A5; margin-bottom:7px;">Privacy Contact Email</div>
-            <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:18px; color:#F0EAF8;">formnfuelapp@gmail.com</div>
+            <div style="font-family:'Geist Mono',ui-monospace,monospace; font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--text-dim); margin-bottom:7px;">Privacy Contact Email</div>
+            <div style="font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:18px; color:var(--text);">formnfuelapp@gmail.com</div>
           </div>
-          <a href="mailto:formnfuelapp@gmail.com" style="flex:0 0 auto; padding:12px 22px; border-radius:10px; background:var(--accent); color:#1E0B33; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14px;" class="ff-cta">Email us</a>
+          <a href="mailto:formnfuelapp@gmail.com" style="flex:0 0 auto; padding:12px 22px; border-radius:10px; background:var(--accent); color:var(--on-accent); font-family:'Geist',system-ui,sans-serif; font-weight:700; font-size:14px;" class="ff-cta">Email us</a>
         </div>
 
-        <h3 data-sub="s5-changes" id="s5-changes" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; letter-spacing:-.3px; color:#E6DFF0;">Changes to This Document</h3>
-        <p style="margin:0; font-size:16px; line-height:1.78; color:#A79EB8; max-width:760px; text-wrap:pretty;">We may update this document as the app evolves or as regulation changes. Material changes are announced in-app before they take effect, and the effective date at the top of this page is revised. Continued use after the effective date constitutes acceptance of the revised terms.</p>
+        <h3 data-sub="s5-changes" id="s5-changes" style="scroll-margin-top:88px; margin:0 0 14px; font-family:'DM Serif Display',Georgia,serif; font-weight:400; font-size:19px; letter-spacing:-0.2px; color:var(--text);">Changes to This Document</h3>
+        <p style="margin:0; font-size:16px; line-height:1.78; color:var(--text-muted); max-width:760px; text-wrap:pretty;">We may update this document as the app evolves or as regulation changes. Material changes are announced in-app before they take effect, and the effective date at the top of this page is revised. Continued use after the effective date constitutes acceptance of the revised terms.</p>
       </section>
 
-      <footer style="margin-top:80px; padding-top:28px; border-top:1px solid rgba(255,255,255,.07); display:flex; align-items:center; justify-content:space-between; gap:24px;">
-        <span style="font-size:13px; color:#6A6079;">© 2026 FORMnFUEL · Neeraj Ghansela</span>
-        <a href="#top" style="font-size:13px; color:#8E8599;">Back to top ↑</a>
+      <footer style="margin-top:80px; padding-top:28px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+        <span style="font-size:13px; color:var(--text-ghost);">© 2026 FORMnFUEL · Neeraj Ghansela</span>
+        <!--
+          fatsecret Platform API attribution. Required by clause 1.3 of their
+          Terms of Use, which asks for credit wherever their data is used — the
+          app's nutrition figures come from it, and their Attribution Policy
+          names the app's website as one of three required placements.
+
+          The <a> below is their Attribution Snippet, pasted VERBATIM: "You must
+          not modify the HTML of the Attribution snippet in any way." Do not
+          reword it, do not change the href, do not add classes. The wrapper span
+          carries the styling instead so the snippet itself stays untouched.
+        -->
+        <span style="font-size:13px; color:var(--text-ghost);">
+          <!-- Begin fatsecret Platform API HTML Attribution Snippet -->
+          <a href="https://platform.fatsecret.com">Powered by fatsecret Platform API</a>
+          <!-- End fatsecret Platform API HTML Attribution Snippet -->
+        </span>
+        <a href="#top" style="font-size:13px; color:var(--text-dim);">Back to top ↑</a>
       </footer>
 
     </div>
@@ -441,7 +514,7 @@
 
 <script>
 (function () {
-  var ACCENT = '#C084FC';
+  var ACCENT = 'var(--accent-text)';
   function hexA(hex, a) {
     var n = parseInt(hex.slice(1), 16);
     return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
@@ -462,11 +535,11 @@
     curSec = secId; curSub = subId;
     navs.forEach(function (a) {
       var on = a.getAttribute('data-nav') === secId;
-      a.style.background = on ? hexA(ACCENT, .12) : 'transparent';
-      a.style.color = on ? '#F1ECF8' : '#8E8599';
+      a.style.background = on ? 'var(--accent-fill)' : 'transparent';
+      a.style.color = on ? 'var(--text)' : 'var(--text-dim)';
     });
     nums.forEach(function (n) {
-      n.style.color = n.getAttribute('data-navnum') === secId ? ACCENT : '#5E5570';
+      n.style.color = n.getAttribute('data-navnum') === secId ? 'var(--accent-text)' : 'var(--text-ghost)';
     });
     wraps.forEach(function (w) {
       var on = w.getAttribute('data-subwrap') === secId;
@@ -475,8 +548,8 @@
     });
     subNavs.forEach(function (a) {
       var on = a.getAttribute('data-subnav') === subId;
-      a.style.color = on ? '#E4DAF3' : '#7E7590';
-      a.style.background = on ? 'rgba(255,255,255,.045)' : 'transparent';
+      a.style.color = on ? 'var(--text-2)' : 'var(--text-dim)';
+      a.style.background = on ? 'var(--card-2)' : 'transparent';
     });
     if (crumb) {
       var nav = navs.filter(function (a) { return a.getAttribute('data-nav') === secId; })[0];
@@ -529,5 +602,6 @@
   }
 })();
 </script>
+
 </body>
 </html>
